@@ -1,0 +1,322 @@
+{
+  "dataset_name": "Open Power System Data (OPSD) Germany Daily Electricity & Renewables",
+  "cleaning_audit": {
+    "raw_rows": 4383,
+    "cleaned_rows": 4383,
+    "date_start": "2006-01-01",
+    "date_end": "2017-12-31",
+    "invalid_dates_removed": 0,
+    "duplicate_rows_removed": 0,
+    "missing_calendar_days_reindexed": 0,
+    "raw_null_counts": {
+      "Consumption": 0,
+      "Wind": 1463,
+      "Solar": 2195,
+      "Wind+Solar": 2196
+    },
+    "post_launch_wind_gaps_interpolated": 2,
+    "post_launch_solar_gaps_interpolated": 4,
+    "post_launch_wind_solar_recomputed": 5,
+    "negative_values_found": {
+      "Consumption": 0,
+      "Wind": 0,
+      "Solar": 0,
+      "Wind+Solar": 0
+    },
+    "consumption_iqr_bounds": [
+      858.01,
+      1817.61
+    ],
+    "consumption_iqr_outliers_flagged": 2,
+    "consumption_iqr_outlier_dates": [
+      "2009-04-12",
+      "2009-05-31"
+    ],
+    "weekday_mean_gwh": 1413.49,
+    "weekend_mean_gwh": 1151.79
+  },
+  "test_start_date": "2016-01-01",
+  "daily_train_rows": 3288,
+  "daily_test_rows": 731,
+  "daily_features": [
+    "Year_Index",
+    "Month",
+    "Day_Of_Week",
+    "Day_Of_Year",
+    "Is_Weekend",
+    "Is_Holiday_Window",
+    "Sin_Year_1",
+    "Cos_Year_1",
+    "Sin_Year_2",
+    "Cos_Year_2",
+    "Sin_Week_1",
+    "Cos_Week_1",
+    "Lag_1",
+    "Lag_7",
+    "Lag_14",
+    "Lag_364",
+    "Roll_Mean_7",
+    "Roll_Std_7",
+    "Roll_Mean_30"
+  ],
+  "best_daily_model": "HistGradientBoosting Regressor",
+  "daily_metrics": [
+    {
+      "Model": "HistGradientBoosting Regressor",
+      "MAE": 22.98,
+      "RMSE": 41.1,
+      "MAPE_Pct": 1.74,
+      "sMAPE_Pct": 1.71,
+      "R2": 0.9356
+    },
+    {
+      "Model": "Random Forest Regressor",
+      "MAE": 23.69,
+      "RMSE": 44.72,
+      "MAPE_Pct": 1.8,
+      "sMAPE_Pct": 1.76,
+      "R2": 0.9238
+    },
+    {
+      "Model": "Ridge Regression",
+      "MAE": 30.1,
+      "RMSE": 52.03,
+      "MAPE_Pct": 2.29,
+      "sMAPE_Pct": 2.25,
+      "R2": 0.8968
+    },
+    {
+      "Model": "Seasonal Naive (Lag-7)",
+      "MAE": 50.97,
+      "RMSE": 93.09,
+      "MAPE_Pct": 3.79,
+      "sMAPE_Pct": 3.76,
+      "R2": 0.6698
+    }
+  ],
+  "monthly_train_rows": 120,
+  "monthly_test_rows": 24,
+  "adf_stationarity": {
+    "raw_statistic": -2.6371,
+    "raw_pvalue": 0.08556,
+    "diff1_statistic": -3.1441,
+    "diff1_pvalue": 0.023458
+  },
+  "monthly_sarima_aic": 1159.61,
+  "monthly_hw_aic": 987.95,
+  "monthly_metrics": [
+    {
+      "Model": "Seasonal Naive (Lag-12)",
+      "MAE": 20.96,
+      "RMSE": 27.73,
+      "MAPE_Pct": 1.5,
+      "sMAPE_Pct": 1.5,
+      "R2": 0.8673
+    },
+    {
+      "Model": "SARIMA(0,1,1)(0,1,1,12)",
+      "MAE": 23.74,
+      "RMSE": 29.54,
+      "MAPE_Pct": 1.69,
+      "sMAPE_Pct": 1.71,
+      "R2": 0.8495
+    },
+    {
+      "Model": "Holt-Winters Exponential Smoothing",
+      "MAE": 28.43,
+      "RMSE": 34.8,
+      "MAPE_Pct": 2.03,
+      "sMAPE_Pct": 2.06,
+      "R2": 0.7911
+    },
+    {
+      "Model": "Trend + Fourier Ridge",
+      "MAE": 47.84,
+      "RMSE": 53.22,
+      "MAPE_Pct": 3.42,
+      "sMAPE_Pct": 3.5,
+      "R2": 0.5114
+    }
+  ],
+  "rf_top_features": [
+    {
+      "Feature": "Lag_7",
+      "RF_Importance": 0.2974
+    },
+    {
+      "Feature": "Lag_364",
+      "RF_Importance": 0.1425
+    },
+    {
+      "Feature": "Roll_Mean_7",
+      "RF_Importance": 0.1255
+    },
+    {
+      "Feature": "Sin_Week_1",
+      "RF_Importance": 0.1145
+    },
+    {
+      "Feature": "Lag_1",
+      "RF_Importance": 0.1124
+    },
+    {
+      "Feature": "Is_Weekend",
+      "RF_Importance": 0.0835
+    },
+    {
+      "Feature": "Day_Of_Week",
+      "RF_Importance": 0.0508
+    },
+    {
+      "Feature": "Lag_14",
+      "RF_Importance": 0.0162
+    },
+    {
+      "Feature": "Day_Of_Year",
+      "RF_Importance": 0.0113
+    },
+    {
+      "Feature": "Roll_Mean_30",
+      "RF_Importance": 0.0082
+    },
+    {
+      "Feature": "Cos_Year_1",
+      "RF_Importance": 0.008
+    },
+    {
+      "Feature": "Is_Holiday_Window",
+      "RF_Importance": 0.0069
+    },
+    {
+      "Feature": "Sin_Year_2",
+      "RF_Importance": 0.005
+    },
+    {
+      "Feature": "Roll_Std_7",
+      "RF_Importance": 0.0046
+    },
+    {
+      "Feature": "Sin_Year_1",
+      "RF_Importance": 0.0046
+    },
+    {
+      "Feature": "Cos_Week_1",
+      "RF_Importance": 0.0034
+    },
+    {
+      "Feature": "Cos_Year_2",
+      "RF_Importance": 0.0031
+    },
+    {
+      "Feature": "Year_Index",
+      "RF_Importance": 0.0014
+    },
+    {
+      "Feature": "Month",
+      "RF_Importance": 0.0008
+    }
+  ],
+  "consumption_quantiles_sample": [
+    842.4,
+    955.34,
+    991.45,
+    1011.29,
+    1029.1,
+    1038.89,
+    1050.35,
+    1062.3,
+    1070.79,
+    1080.18,
+    1089.5,
+    1098.65,
+    1106.61,
+    1114.14,
+    1122.62,
+    1130.99,
+    1141.53,
+    1149.59,
+    1159.71,
+    1166.88,
+    1175.62,
+    1183.64,
+    1190.86,
+    1199.81,
+    1208.25,
+    1217.86,
+    1228.56,
+    1237.67,
+    1245.72,
+    1254.13,
+    1261.04,
+    1267.52,
+    1277.0,
+    1281.91,
+    1290.85,
+    1296.57,
+    1302.3,
+    1309.03,
+    1315.32,
+    1322.88,
+    1327.25,
+    1332.24,
+    1337.22,
+    1342.76,
+    1346.03,
+    1349.82,
+    1353.05,
+    1357.01,
+    1360.1,
+    1363.23,
+    1367.12,
+    1370.11,
+    1374.11,
+    1377.52,
+    1381.47,
+    1385.81,
+    1389.52,
+    1393.55,
+    1396.39,
+    1399.84,
+    1403.09,
+    1406.48,
+    1409.69,
+    1413.07,
+    1416.67,
+    1420.11,
+    1423.34,
+    1426.68,
+    1430.39,
+    1433.53,
+    1437.34,
+    1440.63,
+    1445.67,
+    1449.97,
+    1453.91,
+    1457.76,
+    1462.74,
+    1468.05,
+    1472.59,
+    1478.37,
+    1484.1,
+    1489.01,
+    1494.81,
+    1499.35,
+    1505.43,
+    1510.1,
+    1515.91,
+    1521.9,
+    1530.49,
+    1536.78,
+    1544.3,
+    1550.59,
+    1557.4,
+    1564.35,
+    1571.64,
+    1577.31,
+    1586.67,
+    1598.16,
+    1613.35,
+    1632.18,
+    1709.57
+  ]
+}
